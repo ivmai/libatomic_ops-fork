@@ -379,8 +379,18 @@ int main(int argc, char **argv)
     fprintf(stderr, "Usage: %s [max # of threads]\n", argv[0]);
     exit(1);
   }
-  if (!AO_stack_is_lock_free())
-    printf("Use almost-lock-free implementation\n");
+# ifdef AO_STACK_IS_LOCK_FREE
+    if (!AO_stack_is_lock_free()) {
+      fprintf(stderr, "AO_stack_is_lock_free() should return 1\n");
+      exit(1);
+    }
+# else
+    if (AO_stack_is_lock_free()) {
+      fprintf(stderr, "AO_stack_is_lock_free() should return 0\n");
+      exit(1);
+    }
+    printf("Stack implementation is not fully lock-free\n");
+# endif
 # if defined(CPPCHECK)
     AO_stack_init(&the_list);
     (void)AO_stack_next_ptr(0);

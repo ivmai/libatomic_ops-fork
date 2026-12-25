@@ -337,6 +337,7 @@ struct AO_uintptr_t_size_static_assert {
 #endif
 
 #if defined(AO_USE_PTHREAD_DEFS)
+# define AO_CAS_IS_EMULATED
 # include "atomic_ops/sysdeps/generic_pthread.h"
 #endif /* AO_USE_PTHREAD_DEFS */
 
@@ -484,6 +485,7 @@ struct AO_uintptr_t_size_static_assert {
     && !defined(AO_HAVE_compare_and_swap_acquire) \
     && !defined(AO_HAVE_fetch_compare_and_swap_acquire)) || defined(CPPCHECK)
 # if defined(AO_CAN_EMUL_CAS)
+#   define AO_CAS_IS_EMULATED
 #   include "atomic_ops/sysdeps/emul_cas.h"
 # elif !defined(CPPCHECK)
 #   error Cannot implement AO_compare_and_swap_full on this architecture.

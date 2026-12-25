@@ -42,10 +42,10 @@ AO_API void AO_stack_init(AO_stack_t *list)
 
 AO_API int AO_stack_is_lock_free(void)
 {
-# ifdef AO_USE_ALMOST_LOCK_FREE
-    return 0;
-# else
+# ifdef AO_STACK_IS_LOCK_FREE
     return 1;
+# else
+    return 0;
 # endif
 }
 

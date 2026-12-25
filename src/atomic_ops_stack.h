@@ -50,11 +50,20 @@
 #elif !defined(AO_HAVE_compare_and_swap)
   /* If we have no compare-and-swap operation at all, we assume that we */
   /* will actually be emulating it.                                     */
+# ifndef AO_CAS_IS_EMULATED
+#   define AO_CAS_IS_EMULATED
+# endif
 # define AO_STACK_IS_LOCK_FREE
 #else
 # define AO_USE_ALMOST_LOCK_FREE
   /* If we do have a real compare-and-swap operation, it is cheaper to  */
   /* use the version-based implementation.                              */
+#endif
+
+/* The stack implementation is not really lock-free if any of the       */
+/* compare-and-swap operations it relies on are emulated with a lock.   */
+#ifdef AO_CAS_IS_EMULATED
+# undef AO_STACK_IS_LOCK_FREE
 #endif
 
 /*

@@ -619,6 +619,7 @@ AO_fetch_compare_and_swap_full(volatile AO_t *addr, AO_t old_val,
 # define AO_HAVE_compare_double_and_swap_double_full
 
 #elif defined(AO_WEAK_DOUBLE_CAS_EMULATION)
+# define AO_CAS_IS_EMULATED
 # include "../standard_ao_double_t.h"
 
 # ifdef __cplusplus
